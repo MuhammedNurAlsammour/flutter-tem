@@ -1,0 +1,18 @@
+{
+  "app_name": "Store Platform",
+  "app_version": "1.0.0",
+  "api_config": {
+    "base_url": "http://192.168.1.232:2024/api/api",
+    "auth_url": "http://192.168.1.232:2024/authapi/api",
+    "wh_url": "http://192.168.1.232:2024/whapi/api",
+    "timeout": 30000
+  },
+  "features": {
+    "enable_biometric": true,
+    "enable_dark_mode": true,
+    "enable_notifications": true,
+    "cache_duration": 300000
+  },
+  "supported_languages": ["ar", "en"],
+  "default_language": "ar"
+} 

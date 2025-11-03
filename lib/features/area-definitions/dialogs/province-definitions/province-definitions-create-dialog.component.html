@@ -1,0 +1,34 @@
+<form [formGroup]="frm" (ngSubmit)="onSubmit(frm.value)">
+  <app-base-dialog
+    [dialogTitle]="dialogTitle"
+    [titleIcon]="titleIcon"
+    [frm]="frm"
+    (formSubmit)="onSubmit($event)">
+    <div dialog-content>
+    <div class="container">
+      <div class="row">
+
+        <div class="col">
+          <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label>Ülke Bilgileri</mat-label>
+            <mat-select formControlName="countryId" name="elementulke">
+              @for (elementulke of ulkes; track elementulke) {
+                <mat-option [value]="elementulke?.id">{{elementulke?.countryName}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col">
+          <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label >İl Adı</mat-label>
+            <input matInput #inputProvince maxlength="50"  formControlName="provinceName">
+            <mat-hint align="end">{{inputProvince.value.length}}/50  karakter kaldı</mat-hint>
+            <mat-error *ngIf="frmControls?.provinceName?.errors?.required">Lütfen İl Adı Giriniz.</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-base-dialog>
+</form>

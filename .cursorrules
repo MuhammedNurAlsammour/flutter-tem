@@ -1,0 +1,486 @@
+# Flutter Template - Cursor Rules
+# قواعد تنظيم الكود لـ Flutter Template
+
+## 🎯 Flutter Code Organization Rules
+
+### 🎯 أسباب هذا الترتيب الاحترافي:
+
+#### 1. **Imports أولاً**
+- ✅ تسهيل البحث عن الحزم المستخدمة
+- ✅ جعل Dependencies واضحة من النظرة الأولى
+
+#### 2. **Class Declaration ثانياً**
+- ✅ فهم الغرض الأساسي للملف سريعاً
+- ✅ توثيق شامل للكلاس
+
+#### 3. **State Variables ثالثاً**
+- ✅ معرفة البيانات المتاحة قبل الدوال
+- ✅ تقليل الالتباس عند قراءة الكود
+
+#### 4. **Controllers**
+- ✅ تهيئة المتحكمات قبل استخدامها
+- ✅ منفصلة عن Logic العام
+
+#### 5. **Lifecycle Methods ⚡**
+- ✅ معرفة متى يتم تنفيذ الكود
+- ✅ تتبع الموارد والتنظيف (dispose)
+
+#### 6. **API & Loading Section**
+- ✅ جميع العمليات مع الخادم معاً
+- ✅ سهل الصيانة والتحديث
+
+#### 7. **DTO & Services**
+- ✅ معالجة البيانات منفصلة
+- ✅ تحويل البيانات والفلترة
+
+#### 8. **Helper Methods**
+- ✅ دوال مساعدة مثل Snackbars والتحقق
+- ✅ تقليل تكرار الكود
+
+#### 9. **Actions & Events**
+- ✅ معالجات الأحداث والتفاعلات
+- ✅ سهلة التتبع والصيانة
+
+#### 10 & 11. **UI Section & Components**
+- ✅ آخر ما تقرأه (الواجهة الخارجية)
+- ✅ تقسيم build الرئيسية والمكونات
+
+### ✅ الفوائد:
+
+| الفائدة | التفصيل |
+|---------|---------|
+| **سهولة الصيانة** | كل شيء في مكانه المحدد |
+| **تتبع سريع** | معرفة أين تبحث عن كود معين |
+| **Onboarding أسهل** | المطورون الجدد يفهمون الهيكل بسرعة |
+| **تقليل الأخطاء** | ترتيب منطقي يقلل الخلط |
+| **Performance** | وضوح المتغيرات والدوال يساعد التحسين |
+
+> **هذا الترتيب يتبع Best Practices في مجتمع Flutter ويستخدم من قبل الشركات الكبرى! 🚀**
+
+### 1. File Structure Organization
+```
+1. Imports (جميع الـ imports)
+2. Class Declaration (إعلان الكلاس)
+3. State Variables (متغيرات الحالة)
+4. Controllers (المتحكمات)
+5. Lifecycle Methods (طرق دورة الحياة)
+6. 🔄 API & Loading Section (قسم تحميل البيانات)
+7. 📊 DTO & Services Section (قسم البيانات والخدمات)
+8. 🛠️ Helper Methods (الطرق المساعدة)
+9. 🎯 Actions & Events (الإجراءات والأحداث)
+10. 🎨 UI Section (قسم واجهة المستخدم)
+11. 🎨 UI Components (مكونات الواجهة)
+```
+
+### 2. Section Markers (علامات الأقسام)
+```dart
+// ==================== 🔄 API & Loading Section ====================
+// ==================== 📊 DTO & Services Section ====================
+// ==================== 🛠️ Helper Methods ====================
+// ==================== 🎯 Actions & Events ====================
+// ==================== 🎨 UI Section ====================
+// ==================== 🎨 UI Components ====================
+```
+
+### 3. Method Naming Conventions (قواعد تسمية الدوال)
+
+#### 🔄 API & Loading Methods:
+```dart
+// تحميل البيانات من API
+Future<void> _loadCategories() async { ... }
+Future<void> _loadBanners() async { ... }
+
+// إعادة تحميل البيانات
+Future<void> _refreshData() async { ... }
+
+// جلب البيانات
+Future<void> _fetchUserData() async { ... }
+
+// الحصول على البيانات
+Future<Response> _getApiResponse() async { ... }
+```
+
+#### 📊 DTO & Services Methods:
+```dart
+// الحصول على البيانات المحلية
+List<Map<String, dynamic>> _getServicesData() { ... }
+List<Map<String, dynamic>> _getQuickActionsData() { ... }
+
+// الحصول على القوائم
+List<CategoryModel> _getCategoriesList() { ... }
+
+// الحصول على النماذج
+CategoryModel _getCategoryModel(Map<String, dynamic> data) { ... }
+```
+
+#### 🛠️ Helper Methods:
+```dart
+// فتح صفحات أو نوافذ
+void _openStorageDebug() { ... }
+void _openSettings() { ... }
+
+// تشخيص المشاكل
+void _diagnosePermissions() { ... }
+void _diagnoseNetwork() { ... }
+
+// حسابات مساعدة
+int _getCrossAxisCount(BuildContext context) { ... }
+double _calculateHeight() { ... }
+```
+
+#### 🎯 Actions & Events Methods:
+```dart
+// معالجة النقر
+void _onCategoryTap() { ... }
+void _onServiceTap(String serviceName) { ... }
+void _onBannerTap(BannerDisplayModel banner) { ... }
+
+// معالجة الضغط
+void _onButtonClick() { ... }
+void _onCardClick() { ... }
+
+// معالجة الإجراءات
+void _onViewAllCategories() { ... }
+void _onViewAllServices() { ... }
+```
+
+#### 🎨 UI Methods:
+```dart
+// البناء الرئيسي
+@override
+Widget build(BuildContext context) { ... }
+
+// بناء الأقسام الرئيسية
+Widget _buildBody(ThemeColors colors) { ... }
+Widget _buildContent(ThemeColors colors) { ... }
+
+// بناء الأقسام الفرعية
+Widget _buildBannersSection(ThemeColors colors) { ... }
+Widget _buildCategoriesSection(ThemeColors colors) { ... }
+Widget _buildServicesSection(ThemeColors colors) { ... }
+Widget _buildQuickActionsSection(ThemeColors colors) { ... }
+```
+
+#### 🎨 UI Components Methods:
+```dart
+// بناء المكونات الفردية
+Widget _buildCategoryCard(CategoryModel category, ThemeColors colors) { ... }
+Widget _buildServiceCard(Map<String, dynamic> service, ThemeColors colors) { ... }
+Widget _buildQuickActionCard(Map<String, dynamic> action, ThemeColors colors) { ... }
+
+// بناء الـ Widgets المخصصة
+Widget _buildLoadingWidget() { ... }
+Widget _buildErrorWidget(String message) { ... }
+Widget _buildEmptyState(ThemeColors colors) { ... }
+```
+
+### 4. Widget Organization (تنظيم الـ Widgets)
+
+#### 📋 State Variables (متغيرات الحالة):
+```dart
+// Services - الخدمات
+late CategorieService _categorieService;
+late BannersService _bannersService;
+late PermissionsService _permissionsService;
+
+// Data Lists - قوائم البيانات
+List<CategoryModel> _categories = [];
+List<BannerDisplayModel> _banners = [];
+
+// Loading States - حالات التحميل
+bool _isLoading = false;
+bool _isBannersLoading = false;
+
+// Error Messages - رسائل الأخطاء
+String? _errorMessage;
+String? _bannersErrorMessage;
+
+// Controllers - المتحكمات
+late ScrollController _firstRowController;
+late ScrollController _secondRowController;
+bool _isFirstRowScrolling = false;
+bool _isSecondRowScrolling = false;
+```
+
+#### ⚡ Lifecycle Methods (طرق دورة الحياة):
+```dart
+@override
+void initState() {
+  super.initState();
+  // تهيئة الخدمات
+  _categorieService = locate<CategorieService>();
+  _permissionsService = locate<PermissionsService>();
+  
+  // تهيئة المتحكمات
+  _firstRowController = ScrollController();
+  _secondRowController = ScrollController();
+  
+  // إعداد الحركة المتزامنة
+  _setupPerfectSynchronizedScrolling();
+  
+  // تحميل البيانات
+  _loadCategories();
+  _loadBanners();
+}
+
+@override
+void dispose() {
+  // تنظيف المتحكمات
+  _firstRowController.dispose();
+  _secondRowController.dispose();
+  super.dispose();
+}
+```
+
+#### 🎨 UI Structure (هيكل الواجهة):
+```dart
+@override
+Widget build(BuildContext context) {
+  return ValueListenableBuilder<AppTheme>(
+    valueListenable: ThemeService().currentTheme,
+    builder: (context, theme, child) {
+      final colors = ThemeService().getThemeData(theme).extension<ThemeColors>() ?? ThemeColors.light();
+      
+      return AppLayout(
+        title: 'الرئيسية',
+        child: _buildBody(colors),
+      );
+    },
+  );
+}
+
+Widget _buildBody(ThemeColors colors) {
+  return Container(
+    color: colors.background,
+    child: SafeArea(
+      child: _buildContent(colors),
+    ),
+  );
+}
+```
+
+### 5. Permission Handling (معالجة الصلاحيات)
+
+#### 🔐 دالة مساعدة للتحقق من الصلاحيات:
+```dart
+// دالة مساعدة للتحقق من الصلاحيات
+Future<bool> _checkUserPermission(String permission) async {
+  return await _permissionsService.checkPermission(permission);
+}
+```
+
+#### 🚫 استخدام الصلاحيات في API:
+```dart
+// في دالة تحميل البيانات
+Future<void> _loadBanners() async {
+  if (!await _checkUserPermission("DELETE.Deleting.RemoveCustomer")) {
+    return;
+  }
+  // باقي الكود...
+}
+```
+
+#### 🎨 استخدام الصلاحيات في UI:
+```dart
+// في دالة بناء الواجهة
+Future<Widget> _buildBannersSection(ThemeColors colors) async {
+  if (!await _checkUserPermission("DELETE.Deleting.RemoveCustomer")) {
+    return const SizedBox.shrink();
+  }
+  // باقي الكود...
+}
+```
+
+#### 🎯 استخدام الصلاحيات في الأحداث:
+```dart
+// في معالجة الأحداث
+Future<void> _onCategoryTap() async {
+  if (!await _checkUserPermission("DELETE.Deleting.RemoveCustomer")) {
+    return;
+  }
+  // باقي الكود...
+}
+```
+
+#### 📱 أمثلة عملية:
+```dart
+// مثال 1: إخفاء قسم كامل
+if (!await _checkUserPermission("VIEW.Banners")) {
+  return const SizedBox.shrink();
+}
+
+// مثال 2: إخفاء زر
+if (!await _checkUserPermission("EDIT.Categories")) {
+  return const SizedBox.shrink();
+}
+
+// مثال 3: منع الإجراء
+if (!await _checkUserPermission("DELETE.Items")) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('ليس لديك صلاحية لهذا الإجراء')),
+  );
+  return;
+}
+```
+
+### 6. Error Handling (معالجة الأخطاء)
+```dart
+try {
+  // API call
+  final response = await _service.method();
+  // Handle success
+} catch (e) {
+  setState(() {
+    _errorMessage = 'Error: $e';
+    _isLoading = false;
+  });
+}
+```
+
+### 7. Loading States (حالات التحميل)
+```dart
+if (_isLoading) {
+  return const Center(child: LoadingWidget());
+}
+
+if (_errorMessage != null) {
+  return Center(
+    child: CustomErrorWidget(message: _errorMessage!),
+  );
+}
+```
+
+### 8. Comments Organization (تنظيم التعليقات)
+
+#### Section Headers:
+```dart
+// ==================== 🔄 API & Loading Section ====================
+
+// ==================== 📊 DTO & Services Section ====================
+// ==================== 🛠️ Helper Methods ====================
+// ==================== 🎯 Actions & Events ====================
+// ==================== 🎨 UI Section ====================
+// ==================== 🎨 UI Components ====================
+```
+
+#### Method Documentation:
+```dart
+/// Method description in Arabic
+/// @param paramName Parameter description
+/// @return Return description
+Future<Widget> _methodName(ParamType param) async {
+  // Implementation
+}
+```
+
+### 9. Data Models (نماذج البيانات) - بعد API & Loading
+```dart
+// 📊 DTO & Services Section
+/// Get data for demonstration
+List<Map<String, dynamic>> _getData() {
+  return [
+    {
+      'title': 'Title',
+      'icon': Icons.icon,
+      'color': const Color(0xFF4CAF50),
+    },
+  ];
+}
+```
+
+### 10. UI Components (مكونات الواجهة)
+```dart
+/// Build individual component
+Widget _buildComponent(Map<String, dynamic> data, ThemeColors colors) {
+  return GestureDetector(
+    onTap: () => _onComponentTap(data['title']),
+    child: Container(
+      // Component implementation
+    ),
+  );
+}
+```
+
+### 11. Actions & Events (الإجراءات والأحداث)
+```dart
+/// Handle component tap
+void _onComponentTap(String title) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('تم اختيار: $title'),
+      duration: const Duration(seconds: 2),
+    ),
+  );
+}
+```
+
+## 🎯 Best Practices (أفضل الممارسات)
+
+### 1. Code Organization:
+- استخدم الأقسام المحددة أعلاه
+- رتب الدوال حسب الغرض
+- استخدم التعليقات المناسبة
+
+### 2. Naming Conventions:
+- استخدم أسماء واضحة ومفهومة
+- اتبع نمط التسمية المحدد
+- استخدم اللغة العربية في التعليقات
+
+### 3. Error Handling:
+- تعامل مع الأخطاء بشكل مناسب
+- اعرض رسائل خطأ واضحة
+- استخدم حالات التحميل
+
+### 4. Performance:
+- استخدم `const` حيثما أمكن
+- تجنب إعادة البناء غير الضرورية
+- استخدم `ListView.builder` للقوائم الطويلة
+
+### 5. Maintainability:
+- قسم الكود إلى أقسام منطقية
+- استخدم دوال مساعدة
+- اكتب تعليقات واضحة
+
+## 🚀 Implementation Guidelines
+
+### 1. عند إنشاء صفحة جديدة:
+1. اتبع هيكل الملف المحدد
+2. استخدم الأقسام المحددة
+3. اتبع قواعد التسمية
+4. أضف التعليقات المناسبة
+
+### 2. عند إضافة ميزة جديدة:
+1. ضع الكود في القسم المناسب
+2. استخدم الاسم المناسب للدالة
+3. أضف معالجة الأخطاء
+4. اكتب التعليقات
+
+### 3. عند تعديل كود موجود:
+1. احتفظ بالتنظيم الحالي
+2. اتبع نفس النمط
+3. حدث التعليقات إذا لزم الأمر
+4. تأكد من معالجة الأخطاء
+
+## 📝 Notes (ملاحظات)
+
+- هذه القواعد مخصصة لمشروع Flutter Template
+- يجب اتباعها في جميع ملفات المشروع
+- يمكن تعديلها حسب احتياجات المشروع
+- استخدم هذه القواعد كمرجع للتنظيم
+
+## 🔧 Tools Integration
+
+### Cursor IDE:
+- استخدم هذه القواعد في إعدادات Cursor
+- فعّل الـ code formatting
+- استخدم الـ snippets المخصصة
+
+### Flutter Tools:
+- استخدم `flutter analyze` للتحقق من الكود
+- استخدم `dart format` لتنسيق الكود
+- استخدم `flutter test` للاختبارات
+
+---
+
+**تم إنشاء هذا الملف لتنظيم كود Flutter Template بشكل أفضل**
+**Created for better Flutter Template code organization**
